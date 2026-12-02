@@ -364,7 +364,7 @@ body:has(.two.sw){background:#2A0E1D}body:has(.two.sm){background:#0A1429}body:h
 <path opacity="0.45" d="M405 527C426 538 437 558 439 575M440 657C456 671 460 689 458 705" stroke-width="2" stroke-linecap="round" stroke="#DAC5CD" />
 </g>
 </symbol></defs></svg>
-<div class="wrap" dir="rtl" lang="ar"><div class="bar"><div><h1>مدينة ميم</h1><p class="say">كل ما في تطبيق ميم أمامك. اضغط أي مكان لترى ما فيه.</p></div><a class="top" href="https://linktr.ee/meem.app">حمّل التطبيق</a>
+<div class="wrap" dir="rtl" lang="ar"><div class="bar"><div><h1>مدينة ميم</h1><p class="say">كل ما في تطبيق ميم أمامك. اضغط أي مكان لترى ما فيه.</p></div><a class="top" href="https://meem-app.github.io/">حمّل التطبيق</a>
 <div class="seg who" role="group" aria-label="النسخة"><button data-w="sm" aria-pressed="true">رجالي</button><button data-w="sw" aria-pressed="false">نسائي</button></div></div>
 <div class="two sm" id="two"><figure class="fm"><div class="phone man"></div><figcaption>النسخة الرجالية</figcaption></figure><figure class="fw"><div class="phone woman"></div><figcaption>النسخة النسائية</figcaption></figure></div></div>
 <script>
@@ -464,13 +464,13 @@ function world(p,K){
  <g class="orb"><circle r="30" fill="${K.u('halo')}"/><circle r="5" fill="var(--w1)"/></g></svg>${G.map((o,i)=>`<button class="lb" data-i="${i}" style="top:${F((POS[i][1]-34)/H*100)}%;${i%2?'right:5%':'left:3%'}"><i></i><b>${o.name}</b><span>${o.sub}</span></button>`).join('')}`}
 const ic=n=>`<svg class="ic" aria-hidden="true"><use href="#i-${n}"/></svg>`;
 function city(ph,p){
- ph.innerHTML=`<div class="hd"><h2>مدينة ميم</h2><p>كل ما تحتاجه لدينك ودنياك، في مكان واحد</p></div><div class="scroll"><div class="world">${world(p,kit(p))}</div><div class="end"><p>كل هذا في تطبيق ميم</p><a href="https://linktr.ee/meem.app">حمّل التطبيق</a></div></div><div class="dim"></div><div class="sheet" role="dialog" aria-modal="true" aria-label="المميزات"></div><div class="toast" role="status"></div>`;
+ ph.innerHTML=`<div class="hd"><h2>مدينة ميم</h2><p>كل ما تحتاجه لدينك ودنياك، في مكان واحد</p></div><div class="scroll"><div class="world">${world(p,kit(p))}</div><div class="end"><p>كل هذا في تطبيق ميم</p><a href="https://meem-app.github.io/">حمّل التطبيق</a></div></div><div class="dim"></div><div class="sheet" role="dialog" aria-modal="true" aria-label="المميزات"></div><div class="toast" role="status"></div>`;
  const q=s=>ph.querySelector(s),sc=q('.scroll'),lr=q('.lr'),orb=q('.orb'),L=lr.getTotalLength(),sh=q('.sheet'),lit=new Set();let pos=0,run=0,far=0,from,tt;
  const at=POS.map(([x,y])=>{let a=0,b=L;while(b-a>.5){const m=(a+b)/2;lr.getPointAtLength(m).y<y+43.5?a=m:b=m}return a});
  const put=s=>{pos=s;far=Math.max(far,s);const o=lr.getPointAtLength(s);orb.setAttribute('transform',`translate(${o.x} ${o.y})`);lr.style.strokeDasharray=`${far} ${L}`};
  const mark=i=>{$$(`[data-i="${i}"]`,ph).forEach(e=>e.classList.add('lit'));lit.add(i)};
  const shut=()=>{ph.classList.remove('open');from?.focus({preventScroll:true})};
- const open=i=>{const g=G[i];sh.innerHTML=`<div class="sh"><div><h3>${g.name}</h3><p>${g.sub}</p></div><button class="x" aria-label="إغلاق">×</button></div><div class="list">${g.items.map((t,k)=>`<div class="it" style="animation-delay:${Math.min(k,8)*18}ms">${ic(t[0])}<div><b>${t[1]}</b><span>${t[2]}</span></div></div>`).join('')}</div><div class="get"><a href="https://linktr.ee/meem.app">حمّل التطبيق</a></div>`;ph.classList.add('open');sh.querySelector('.x').focus({preventScroll:true})};
+ const open=i=>{const g=G[i];sh.innerHTML=`<div class="sh"><div><h3>${g.name}</h3><p>${g.sub}</p></div><button class="x" aria-label="إغلاق">×</button></div><div class="list">${g.items.map((t,k)=>`<div class="it" style="animation-delay:${Math.min(k,8)*18}ms">${ic(t[0])}<div><b>${t[1]}</b><span>${t[2]}</span></div></div>`).join('')}</div><div class="get"><a href="https://meem-app.github.io/">حمّل التطبيق</a></div>`;ph.classList.add('open');sh.querySelector('.x').focus({preventScroll:true})};
  const go=i=>{const id=++run,a=pos,b=at[i],T=calm?1:520,t0=performance.now(),y0=sc.scrollTop,y1=Math.max(0,POS[i][1]*sc.clientWidth/W-220);mark(i);open(i);const f=t=>{if(id!==run)return;const u=Math.min(1,Math.max(0,(t-t0)/T)),e=u<.5?4*u**3:1-(2-2*u)**3/2;put(a+(b-a)*e);sc.scrollTop=y0+(y1-y0)*e;if(u<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
  ph.addEventListener('click',e=>{const o=e.target.closest('[data-o]');if(o){const t=q('.toast');t.textContent=`هنا تُفتح «${o.dataset.o}»`;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1600);return}if(e.target.closest('.x')||e.target.closest('.dim'))return shut();const d=e.target.closest('[data-i]');if(d){from=q(`.lb[data-i="${d.dataset.i}"]`);go(+d.dataset.i)}});
  ph.addEventListener('keydown',e=>e.key==='Escape'&&shut());
